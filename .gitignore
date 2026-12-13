@@ -1,0 +1,8 @@
+data/
+__pycache__/
+.venv/
+smoke/
+generated/
+*.log
+*.part
+.DS_Store
