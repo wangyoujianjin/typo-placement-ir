@@ -23,3 +23,4 @@ A fresh reviewer flagged a possible overclaim about which repair wins. On that a
 * `summary_overlap.csv` and `summary_diagnostics.csv` provide the coverage table.
 * `summary_operations.csv` and the seed standard deviations in `summary_scores.csv` provide the detailed results.
 * The executable validators check complete coverage and compare against an independently coded clean word baseline.
+* An exploratory query-length breakdown in `summary_length.csv` followed the observed NFCorpus difference between broad and paired evaluations. Its share statistic divides a subgroup's summed clean-minus-uniform change by the corresponding sum over the full broad set.

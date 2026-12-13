@@ -21,7 +21,7 @@ def contrast(x):
 
 def analyze(folder):
     tables = {k: [] for k in ("cohorts", "scores", "contrasts", "operations", "diagnostics",
-                              "overlap", "seeds", "restoration")}
+                              "overlap", "seeds", "restoration", "length")}
     for name in SHA256:
         d = pd.read_csv(folder / (name + ".csv"), dtype={"qid": str}, float_precision="round_trip")
         def add(table, **row):
@@ -31,6 +31,18 @@ def analyze(folder):
         assert not clean.index.duplicated().any()
         add("cohorts", total=len(clean), matched=clean.matched.sum(), equal=clean.equal.sum(),
             broad=clean.broad.sum(), clean_gate=clean.gate.mean(), median_length=clean.qsize.median())
+        # Exploratory breakdown of uniform noise on the broad cohort.
+        broad = d[(d.broad == 1) & d.condition.isin(["clean", "uniform"])]
+        for method, rows in broad.groupby("method"):
+            paired = rows.groupby(["qid", "qsize", "condition"]).ndcg.mean().unstack()
+            one = paired.index.get_level_values("qsize") == 1
+            overall_loss = (paired.clean - paired.uniform).sum()
+            for label, part in [("one", paired[one]), ("multiple", paired[~one])]:
+                if len(part):
+                    loss = part.clean - part.uniform
+                    add("length", method=method, tokens=label, n=len(loss),
+                        clean=part.clean.mean(), uniform=part.uniform.mean(), loss=loss.mean(),
+                        net_loss_share=loss.sum()/overall_loss if overall_loss else np.nan)
         areas = {"all": ["clean"], "broad": ["clean", "uniform"],
                  "matched": ["clean", "common", "rare", "uniform"]}
         for area, conds in areas.items():

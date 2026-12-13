@@ -47,6 +47,7 @@ Run `python verify_invariants.py`, `python analyze.py` and `python report.py` ag
 | summary_diagnostics.csv | Target frequency, length, relevance overlap and restoration |
 | summary_overlap.csv | Clean minus token removal by positive-document coverage |
 | summary_restoration.csv | Rare-edit scores by collision and candidate status |
+| summary_length.csv | Uniform edit losses on single-token and longer queries in the broad cohort |
 
 ## Design and interpretation
 
